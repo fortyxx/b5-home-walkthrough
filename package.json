@@ -1,0 +1,8 @@
+{
+  "name": "b5-home-walkthrough",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {"three": "0.170.0"},
+  "devDependencies": {"esbuild": "0.25.0"}
+}

@@ -1,0 +1,1813 @@
+{
+  "schema_version": "1.0",
+  "coordinate_system": {
+    "units": "m",
+    "origin": "室內左上角內緣",
+    "x": "向右",
+    "y": "向下",
+    "height": "向上，與平面 y 分開",
+    "aabb_order": "min=[x_min,y_min], max=[x_max,y_max]",
+    "threejs_mapping": "plan (x,y), height h => Three.js (x,h,y). This matches the Blender glTF export of coord(x,y,h)=(x,-y,h)."
+  },
+  "source_files": [
+    "scene_dimensions.json",
+    "layout_plan.json",
+    "build_scene.py"
+  ],
+  "geometry_priority": "實際碰撞以 build_scene.py 外框為準；室內外形採 scene_dimensions.json；layout_plan.json 僅供設計尺寸對照。",
+  "actor": {
+    "radius_m": 0.18,
+    "diameter_m": 0.36,
+    "eye_height_m": 1.55,
+    "body_height_m": 1.72,
+    "movement_mode": "floor-only; no stairs, jumping, table-underpass or furniture stepping",
+    "collision_skin_m": 0.005,
+    "maximum_movement_substep_m": 0.04,
+    "collision_rule": "Keep the whole radius-0.18 disc inside walkable_polygon; reject overlap with fixed_colliders and furniture_colliders. For stable movement use radius + collision_skin_m, segment subdivision or swept collision, and axis sliding."
+  },
+  "room_footprint_polygon": [
+    [
+      0,
+      0
+    ],
+    [
+      8.349559,
+      0
+    ],
+    [
+      8.349559,
+      7.070581
+    ],
+    [
+      3.100285,
+      7.070581
+    ],
+    [
+      3.100285,
+      5.970684
+    ],
+    [
+      2.649404,
+      5.970684
+    ],
+    [
+      2.649404,
+      4.920321
+    ],
+    [
+      0,
+      4.920321
+    ]
+  ],
+  "walkable_polygon": [
+    [
+      0,
+      0
+    ],
+    [
+      5.9,
+      0
+    ],
+    [
+      5.9,
+      2.55
+    ],
+    [
+      8.349559,
+      2.55
+    ],
+    [
+      8.349559,
+      7.070581
+    ],
+    [
+      3.100285,
+      7.070581
+    ],
+    [
+      3.100285,
+      5.970684
+    ],
+    [
+      2.649404,
+      5.970684
+    ],
+    [
+      2.649404,
+      4.920321
+    ],
+    [
+      0,
+      4.920321
+    ]
+  ],
+  "excluded_zones": [
+    {
+      "id": "bathroom",
+      "reason": "浴室內部未完整建模，不進入導覽",
+      "shape": "aabb",
+      "min": [
+        5.9,
+        0
+      ],
+      "max": [
+        8.349559,
+        2.55
+      ]
+    },
+    {
+      "id": "balcony",
+      "reason": "陽台未列本次室內步行範圍，門保持關閉",
+      "shape": "polygon",
+      "points": [
+        [
+          0,
+          4.920321
+        ],
+        [
+          2.649404,
+          4.920321
+        ],
+        [
+          2.649404,
+          5.970684
+        ],
+        [
+          2.2,
+          5.970684
+        ],
+        [
+          2.2,
+          7.070581
+        ],
+        [
+          0,
+          7.070581
+        ]
+      ]
+    }
+  ],
+  "boundary_segments": [
+    {
+      "id": "domain_edge_1",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        5.9,
+        0
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_2",
+      "a": [
+        5.9,
+        0
+      ],
+      "b": [
+        5.9,
+        2.55
+      ],
+      "type": "bathroom_exclusion_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_3",
+      "a": [
+        5.9,
+        2.55
+      ],
+      "b": [
+        8.349559,
+        2.55
+      ],
+      "type": "bathroom_exclusion_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_4",
+      "a": [
+        8.349559,
+        2.55
+      ],
+      "b": [
+        8.349559,
+        7.070581
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_5",
+      "a": [
+        8.349559,
+        7.070581
+      ],
+      "b": [
+        3.100285,
+        7.070581
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_6",
+      "a": [
+        3.100285,
+        7.070581
+      ],
+      "b": [
+        3.100285,
+        5.970684
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_7",
+      "a": [
+        3.100285,
+        5.970684
+      ],
+      "b": [
+        2.649404,
+        5.970684
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_8",
+      "a": [
+        2.649404,
+        5.970684
+      ],
+      "b": [
+        2.649404,
+        4.920321
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_9",
+      "a": [
+        2.649404,
+        4.920321
+      ],
+      "b": [
+        0,
+        4.920321
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    },
+    {
+      "id": "domain_edge_10",
+      "a": [
+        0,
+        4.920321
+      ],
+      "b": [
+        0,
+        0
+      ],
+      "type": "closed_envelope_edge",
+      "blocks_movement": true
+    }
+  ],
+  "fixed_colliders": [
+    {
+      "id": "wall_left",
+      "label": "左外牆",
+      "shape": "aabb",
+      "min": [
+        -0.16,
+        0
+      ],
+      "max": [
+        0,
+        4.92
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Left solid wall"
+      ]
+    },
+    {
+      "id": "wall_right",
+      "label": "右外牆",
+      "shape": "aabb",
+      "min": [
+        8.349559,
+        0
+      ],
+      "max": [
+        8.509559,
+        7.070581
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Right solid wall"
+      ]
+    },
+    {
+      "id": "entry_wall_left",
+      "label": "入口左實牆",
+      "shape": "aabb",
+      "min": [
+        0,
+        -0.16
+      ],
+      "max": [
+        4.4,
+        0
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Entry wall left"
+      ]
+    },
+    {
+      "id": "entry_wall_right",
+      "label": "入口右實牆",
+      "shape": "aabb",
+      "min": [
+        5.5,
+        -0.16
+      ],
+      "max": [
+        8.349559,
+        0
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Entry wall right"
+      ]
+    },
+    {
+      "id": "entry_door_closed",
+      "label": "關閉的玄關門及把手",
+      "shape": "aabb",
+      "min": [
+        4.41,
+        -0.065
+      ],
+      "max": [
+        5.49,
+        0.027
+      ],
+      "height_range_m": [
+        0,
+        2.3
+      ],
+      "source_objects": [
+        "Front door",
+        "Entry door handle"
+      ]
+    },
+    {
+      "id": "main_facade_closed",
+      "label": "下緣外牆及窗面",
+      "shape": "aabb",
+      "min": [
+        3.100285,
+        7.070581
+      ],
+      "max": [
+        8.349559,
+        7.230581
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "W9a lower wall",
+        "W9a glass",
+        "W10 lower wall",
+        "W10 glass",
+        "Window wall pier"
+      ]
+    },
+    {
+      "id": "sill_w9a",
+      "label": "W9a 室內凸出窗台",
+      "shape": "aabb",
+      "min": [
+        3.25016,
+        6.990581
+      ],
+      "max": [
+        5.04987,
+        7.230581
+      ],
+      "height_range_m": [
+        0.5825,
+        0.6175
+      ],
+      "source_objects": [
+        "W9a sill cap"
+      ]
+    },
+    {
+      "id": "sill_w10",
+      "label": "W10 室內凸出窗台",
+      "shape": "aabb",
+      "min": [
+        5.85003,
+        6.990581
+      ],
+      "max": [
+        7.85041,
+        7.230581
+      ],
+      "height_range_m": [
+        0.5825,
+        0.6175
+      ],
+      "source_objects": [
+        "W10 sill cap"
+      ]
+    },
+    {
+      "id": "balcony_partition_closed",
+      "label": "陽台與室內分隔牆窗",
+      "shape": "aabb",
+      "min": [
+        0,
+        4.92
+      ],
+      "max": [
+        2.645,
+        5.07
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Balcony separating wall left",
+        "Balcony separating wall right",
+        "W5 lower wall",
+        "W5 glass"
+      ]
+    },
+    {
+      "id": "balcony_door_closed",
+      "label": "陽台門及框，導覽不進入",
+      "shape": "aabb",
+      "min": [
+        2.65,
+        5.08
+      ],
+      "max": [
+        2.71,
+        5.975
+      ],
+      "height_range_m": [
+        0,
+        2.2
+      ],
+      "source_objects": [
+        "Balcony door glass",
+        "Balcony door frame",
+        "Balcony door frame horizontal"
+      ]
+    },
+    {
+      "id": "balcony_rc_column",
+      "label": "陽台 RC 柱",
+      "shape": "aabb",
+      "min": [
+        2.2,
+        5.97
+      ],
+      "max": [
+        3.1,
+        7.07
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Balcony RC pier"
+      ]
+    },
+    {
+      "id": "bath_left_upper",
+      "label": "浴室左上牆",
+      "shape": "aabb",
+      "min": [
+        5.9,
+        0
+      ],
+      "max": [
+        6.0,
+        1.48
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Bathroom left upper wall"
+      ]
+    },
+    {
+      "id": "bath_left_return",
+      "label": "浴室左下短牆",
+      "shape": "aabb",
+      "min": [
+        5.9,
+        2.4
+      ],
+      "max": [
+        6.0,
+        2.5
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Bathroom left lower return"
+      ]
+    },
+    {
+      "id": "bath_front",
+      "label": "浴室南側牆",
+      "shape": "aabb",
+      "min": [
+        5.9,
+        2.45
+      ],
+      "max": [
+        8.4,
+        2.55
+      ],
+      "height_range_m": [
+        0,
+        3.3
+      ],
+      "source_objects": [
+        "Bathroom front wall"
+      ]
+    },
+    {
+      "id": "bath_door_closed",
+      "label": "浴室門，導覽不進入",
+      "shape": "aabb",
+      "min": [
+        5.9225,
+        1.49
+      ],
+      "max": [
+        5.9775,
+        2.39
+      ],
+      "height_range_m": [
+        0,
+        2.4
+      ],
+      "source_objects": [
+        "Bathroom door"
+      ]
+    },
+    {
+      "id": "dh_drain_drop",
+      "label": "除濕排水示意立管",
+      "shape": "circle",
+      "center": [
+        6.55,
+        2.58
+      ],
+      "radius_m": 0.014,
+      "height_range_m": [
+        0.2,
+        2.834
+      ],
+      "source_objects": [
+        "DH drain down wall concept"
+      ]
+    }
+  ],
+  "furniture_colliders": [
+    {
+      "id": "sofa",
+      "label": "沙發，依實際模型聯集",
+      "shape": "aabb",
+      "min": [
+        0.13,
+        1.9
+      ],
+      "max": [
+        1.18,
+        4.1
+      ],
+      "height_range_m": [
+        0.05,
+        0.98
+      ],
+      "source_objects": [
+        "Sofa low plinth",
+        "Sofa upholstered base",
+        "Sofa backrest",
+        "Sofa arm",
+        "Sofa seat",
+        "Sofa ivory cushion",
+        "Sofa blue cushion"
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "書桌",
+      "shape": "aabb",
+      "min": [
+        0.65,
+        0.175
+      ],
+      "max": [
+        2.25,
+        0.825
+      ],
+      "height_range_m": [
+        0,
+        0.7625
+      ],
+      "source_objects": [
+        "Desk 160 x 65 cm",
+        "Desk steel leg"
+      ]
+    },
+    {
+      "id": "desk_chair",
+      "label": "書桌椅，含椅腳滑橇",
+      "shape": "aabb",
+      "min": [
+        1.23,
+        0.888
+      ],
+      "max": [
+        1.67,
+        1.372
+      ],
+      "height_range_m": [
+        0.013,
+        0.965
+      ],
+      "source_objects": [
+        "Desk chair seat",
+        "Desk chair back",
+        "Desk chair tube",
+        "Desk chair runner"
+      ]
+    },
+    {
+      "id": "low_storage",
+      "label": "收納矮櫃，含鋼管與把手",
+      "shape": "aabb",
+      "min": [
+        2.488,
+        0.093
+      ],
+      "max": [
+        3.712,
+        0.604
+      ],
+      "height_range_m": [
+        0.033,
+        0.832
+      ],
+      "source_objects": [
+        "Low modular steel storage",
+        "Storage upright",
+        "Storage top tube",
+        "Storage knob"
+      ]
+    },
+    {
+      "id": "fridge",
+      "label": "冰箱，含把手",
+      "shape": "aabb",
+      "min": [
+        3.7,
+        0.15
+      ],
+      "max": [
+        4.35,
+        0.832
+      ],
+      "height_range_m": [
+        0,
+        1.62
+      ],
+      "source_objects": [
+        "Compact refrigerator",
+        "Fridge lower division",
+        "Fridge handle"
+      ]
+    },
+    {
+      "id": "coffee_table",
+      "label": "咖啡桌",
+      "shape": "circle",
+      "center": [
+        2.1,
+        3.0
+      ],
+      "radius_m": 0.43,
+      "height_range_m": [
+        0.01,
+        0.3825
+      ],
+      "source_objects": [
+        "Low round timber coffee table top",
+        "Coffee table base"
+      ]
+    },
+    {
+      "id": "dining_table",
+      "label": "圓餐桌",
+      "shape": "circle",
+      "center": [
+        4.75,
+        3.4
+      ],
+      "radius_m": 0.5,
+      "height_range_m": [
+        0.01,
+        0.7625
+      ],
+      "source_objects": [
+        "Dining 100cm round top",
+        "Dining pedestal",
+        "Dining pedestal foot"
+      ]
+    },
+    {
+      "id": "dining_chair_south",
+      "label": "南側餐椅，含椅腳滑橇",
+      "shape": "aabb",
+      "min": [
+        4.53,
+        3.998
+      ],
+      "max": [
+        4.97,
+        4.482
+      ],
+      "height_range_m": [
+        0.013,
+        0.965
+      ],
+      "source_objects": [
+        "Dining chair A seat",
+        "Dining chair A back",
+        "Dining chair A tube",
+        "Dining chair A runner"
+      ]
+    },
+    {
+      "id": "dining_chair_north",
+      "label": "北側餐椅，含旋轉後椅腳滑橇",
+      "shape": "aabb",
+      "min": [
+        4.53,
+        2.318
+      ],
+      "max": [
+        4.97,
+        2.802
+      ],
+      "height_range_m": [
+        0.013,
+        0.965
+      ],
+      "source_objects": [
+        "Dining chair B seat",
+        "Dining chair B back",
+        "Dining chair B tube",
+        "Dining chair B runner"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "廚具，含向前凸出的把手",
+      "shape": "aabb",
+      "min": [
+        3.5,
+        5.415
+      ],
+      "max": [
+        5.5,
+        6.15
+      ],
+      "height_range_m": [
+        0.01,
+        1.323
+      ],
+      "source_objects": [
+        "Sage kitchen bank 200 x 65 cm",
+        "Kitchen timber worktop",
+        "Kitchen door front",
+        "Kitchen pull",
+        "Under counter oven",
+        "Oven handle",
+        "Gooseneck tap"
+      ]
+    },
+    {
+      "id": "bed_frame",
+      "label": "床架與床墊",
+      "shape": "aabb",
+      "min": [
+        6.25,
+        4.7
+      ],
+      "max": [
+        8.3,
+        6.35
+      ],
+      "height_range_m": [
+        0.02,
+        0.39
+      ],
+      "source_objects": [
+        "Bed timber base 205x165cm",
+        "Mattress 200x160cm"
+      ]
+    },
+    {
+      "id": "bed_duvet_overhang",
+      "label": "床被外緣，較床架向西突出 8 cm",
+      "shape": "aabb",
+      "min": [
+        6.17,
+        4.725
+      ],
+      "max": [
+        7.82,
+        6.325
+      ],
+      "height_range_m": [
+        0.335,
+        0.505
+      ],
+      "source_objects": [
+        "Soft ivory duvet"
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "label": "衣櫃，含把手",
+      "shape": "aabb",
+      "min": [
+        7.692,
+        2.775
+      ],
+      "max": [
+        8.32,
+        4.125
+      ],
+      "height_range_m": [
+        0,
+        2.4
+      ],
+      "source_objects": [
+        "Wardrobe on solid right wall",
+        "Wardrobe slim pull"
+      ]
+    },
+    {
+      "id": "bedside_stool",
+      "label": "床側小凳與燈",
+      "shape": "circle",
+      "center": [
+        7.8,
+        4.38
+      ],
+      "radius_m": 0.22,
+      "height_range_m": [
+        0,
+        0.62
+      ],
+      "source_objects": [
+        "Bedside low stool",
+        "Small reading lamp"
+      ]
+    },
+    {
+      "id": "gathered_curtain",
+      "label": "收攏的睡眠區布簾",
+      "shape": "aabb",
+      "min": [
+        7.8025,
+        4.3675
+      ],
+      "max": [
+        8.1135,
+        4.4725
+      ],
+      "height_range_m": [
+        0.08,
+        2.64
+      ],
+      "source_objects": [
+        "Gathered linen curtain"
+      ]
+    },
+    {
+      "id": "living_plant_pot",
+      "label": "客廳盆栽盆器",
+      "shape": "circle",
+      "center": [
+        0.45,
+        4.42
+      ],
+      "radius_m": 0.16,
+      "height_range_m": [
+        0.01,
+        0.35
+      ],
+      "source_objects": [
+        "Terracotta plant pot at (0.45,4.42)"
+      ]
+    },
+    {
+      "id": "window_plant_pot",
+      "label": "窗側盆栽盆器",
+      "shape": "circle",
+      "center": [
+        5.9,
+        6.76
+      ],
+      "radius_m": 0.16,
+      "height_range_m": [
+        0.01,
+        0.35
+      ],
+      "source_objects": [
+        "Terracotta plant pot at (5.90,6.76)"
+      ]
+    }
+  ],
+  "soft_obstacles": [
+    {
+      "id": "living_foliage",
+      "label": "客廳盆栽枝葉",
+      "shape": "circle",
+      "center": [
+        0.45,
+        4.42
+      ],
+      "radius_m": 0.32,
+      "height_range_m": [
+        0.3,
+        1.04
+      ],
+      "source_objects": [
+        "Plant foliage at (0.45,4.42)"
+      ],
+      "blocks_movement": false
+    },
+    {
+      "id": "window_foliage",
+      "label": "窗側盆栽枝葉",
+      "shape": "circle",
+      "center": [
+        5.9,
+        6.76
+      ],
+      "radius_m": 0.32,
+      "height_range_m": [
+        0.3,
+        1.04
+      ],
+      "source_objects": [
+        "Plant foliage at (5.90,6.76)"
+      ],
+      "blocks_movement": false
+    }
+  ],
+  "nonblocking_objects": [
+    "Living rug",
+    "ceiling slab and beams above player body",
+    "HVAC units and overhead ducts",
+    "hanging pendant above 2.02 m",
+    "wall artwork",
+    "objects already contained within furniture collider"
+  ],
+  "viewpoints": [
+    {
+      "id": "A",
+      "label": "入口看客廳與陽台",
+      "position": [
+        4.9,
+        0.78
+      ],
+      "eye_height_m": 1.55,
+      "target": [
+        2.82,
+        4.0
+      ],
+      "target_height_m": 1.15,
+      "threejs_camera_position": [
+        4.9,
+        1.55,
+        0.78
+      ],
+      "threejs_target": [
+        2.82,
+        1.15,
+        4.0
+      ],
+      "source_camera_id": "A_entry_to_living",
+      "original_camera_position": [
+        4.9,
+        0.78
+      ],
+      "adjustment": "原相機可直接站立",
+      "standing_check": {
+        "nearest_obstacle": "fridge",
+        "center_to_obstacle_m": 0.55,
+        "body_clearance_m": 0.37,
+        "passable_radius_0_18_m": true
+      },
+      "soft_foliage_body_clearance_m": 5.249096
+    },
+    {
+      "id": "B",
+      "label": "客廳看餐廚與窗面",
+      "position": [
+        0.95,
+        1.35
+      ],
+      "eye_height_m": 1.55,
+      "target": [
+        4.8,
+        5.2
+      ],
+      "target_height_m": 1.2,
+      "threejs_camera_position": [
+        0.95,
+        1.55,
+        1.35
+      ],
+      "threejs_target": [
+        4.8,
+        1.2,
+        5.2
+      ],
+      "source_camera_id": "B_living_to_kitchen",
+      "original_camera_position": [
+        1.1,
+        1.35
+      ],
+      "adjustment": "由原位置向左移 15 cm，避開書桌椅",
+      "standing_check": {
+        "nearest_obstacle": "desk_chair",
+        "center_to_obstacle_m": 0.28,
+        "body_clearance_m": 0.1,
+        "passable_radius_0_18_m": true
+      },
+      "soft_foliage_body_clearance_m": 2.61045
+    },
+    {
+      "id": "C",
+      "label": "窗側回看入口與客廳",
+      "position": [
+        5.82,
+        6.25
+      ],
+      "eye_height_m": 1.55,
+      "target": [
+        3.55,
+        1.2
+      ],
+      "target_height_m": 1.28,
+      "threejs_camera_position": [
+        5.82,
+        1.55,
+        6.25
+      ],
+      "threejs_target": [
+        3.55,
+        1.28,
+        1.2
+      ],
+      "source_camera_id": "C_window_to_entry",
+      "original_camera_position": [
+        5.82,
+        6.65
+      ],
+      "adjustment": "由原位置向室內移 40 cm，避開窗側盆栽",
+      "standing_check": {
+        "nearest_obstacle": "kitchen",
+        "center_to_obstacle_m": 0.335261,
+        "body_clearance_m": 0.155261,
+        "passable_radius_0_18_m": true
+      },
+      "soft_foliage_body_clearance_m": 0.016236
+    },
+    {
+      "id": "D",
+      "label": "低床與睡眠角落",
+      "position": [
+        5.6,
+        3.3
+      ],
+      "eye_height_m": 1.55,
+      "target": [
+        7.1,
+        5.6
+      ],
+      "target_height_m": 1.18,
+      "threejs_camera_position": [
+        5.6,
+        1.55,
+        3.3
+      ],
+      "threejs_target": [
+        7.1,
+        1.18,
+        5.6
+      ],
+      "source_camera_id": "D_sleeping_corner",
+      "original_camera_position": [
+        5.6,
+        3.3
+      ],
+      "adjustment": "原相機可直接站立",
+      "standing_check": {
+        "nearest_obstacle": "dining_table",
+        "center_to_obstacle_m": 0.355862,
+        "body_clearance_m": 0.175862,
+        "passable_radius_0_18_m": true
+      },
+      "soft_foliage_body_clearance_m": 2.972981
+    }
+  ],
+  "original_camera_checks": [
+    {
+      "id": "A",
+      "position": [
+        4.9,
+        0.78
+      ],
+      "nearest_obstacle": "fridge",
+      "center_to_obstacle_m": 0.55,
+      "body_clearance_m": 0.37,
+      "passable_radius_0_18_m": true
+    },
+    {
+      "id": "B",
+      "position": [
+        1.1,
+        1.35
+      ],
+      "nearest_obstacle": "desk_chair",
+      "center_to_obstacle_m": 0.13,
+      "body_clearance_m": -0.05,
+      "passable_radius_0_18_m": false
+    },
+    {
+      "id": "C",
+      "position": [
+        5.82,
+        6.65
+      ],
+      "nearest_obstacle": "window_plant_pot",
+      "center_to_obstacle_m": -0.023985,
+      "body_clearance_m": -0.203985,
+      "passable_radius_0_18_m": false
+    },
+    {
+      "id": "D",
+      "position": [
+        5.6,
+        3.3
+      ],
+      "nearest_obstacle": "dining_table",
+      "center_to_obstacle_m": 0.355862,
+      "body_clearance_m": 0.175862,
+      "passable_radius_0_18_m": true
+    }
+  ],
+  "recommended_spawn_viewpoint": "A",
+  "recommended_tour_order": [
+    "A",
+    "B",
+    "D",
+    "C"
+  ],
+  "routes": [
+    {
+      "id": "A_to_B",
+      "from": "A",
+      "to": "B",
+      "waypoints": [
+        [
+          4.9,
+          0.78
+        ],
+        [
+          4.9,
+          1.65
+        ],
+        [
+          0.95,
+          1.65
+        ],
+        [
+          0.95,
+          1.35
+        ]
+      ],
+      "minimum_sampled_body_clearance_m": 0.07,
+      "validated_max_step_m": 0.01,
+      "passable_radius_0_18_m": true
+    },
+    {
+      "id": "B_to_D",
+      "from": "B",
+      "to": "D",
+      "waypoints": [
+        [
+          0.95,
+          1.35
+        ],
+        [
+          0.95,
+          1.65
+        ],
+        [
+          5.5,
+          1.65
+        ],
+        [
+          5.5,
+          2.8
+        ],
+        [
+          5.6,
+          3.3
+        ]
+      ],
+      "minimum_sampled_body_clearance_m": 0.07,
+      "validated_max_step_m": 0.01,
+      "passable_radius_0_18_m": true
+    },
+    {
+      "id": "D_to_C",
+      "from": "D",
+      "to": "C",
+      "waypoints": [
+        [
+          5.6,
+          3.3
+        ],
+        [
+          5.82,
+          4.55
+        ],
+        [
+          5.82,
+          6.25
+        ]
+      ],
+      "minimum_sampled_body_clearance_m": 0.14,
+      "validated_max_step_m": 0.01,
+      "passable_radius_0_18_m": true
+    }
+  ],
+  "clearance_checks": [
+    {
+      "id": "balcony_approach",
+      "label": "廚具西側至陽台門框",
+      "narrowest_static_gap_m": 0.79,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.43,
+      "passable_radius_0_18_m": true,
+      "note": "平面標示 0.85 m 為概略門側通道；實際模型凸出門框後約 0.79 m。陽台本身封鎖。"
+    },
+    {
+      "id": "bed_foot",
+      "label": "廚具東側至床被外緣",
+      "narrowest_static_gap_m": 0.67,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.31,
+      "passable_radius_0_18_m": true,
+      "note": "床架名目間距 0.75 m；模型棉被向西突出 8 cm，保守碰撞間距約 0.67 m。"
+    },
+    {
+      "id": "window_aisle",
+      "label": "廚具南側至凸出窗台",
+      "narrowest_static_gap_m": 0.840581,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.480581,
+      "passable_radius_0_18_m": true,
+      "note": "平面牆面間距約 0.92 m；扣除模型凸出窗台 8 cm 後約 0.84 m。窗側盆栽局部另設障礙。"
+    },
+    {
+      "id": "column_kitchen_rear_pinch",
+      "label": "廚具西南角至 RC 柱側",
+      "narrowest_static_gap_m": 0.399715,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.039715,
+      "passable_radius_0_18_m": true,
+      "note": "36 cm 膠囊理論上可通，總餘量僅約 4 cm；不列推薦導覽路線。若半徑增至 0.20 m，此處會封閉。"
+    },
+    {
+      "id": "sofa_coffee_table",
+      "label": "沙發與茶几最窄處",
+      "narrowest_static_gap_m": 0.49,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.13,
+      "passable_radius_0_18_m": true,
+      "note": "約 0.49 m，36 cm 膠囊可通但窄；推薦路線走茶几外側。"
+    },
+    {
+      "id": "dining_chair_kitchen",
+      "label": "南餐椅背後至廚具把手",
+      "narrowest_static_gap_m": 0.933,
+      "capsule_diameter_m": 0.36,
+      "remaining_center_band_m": 0.573,
+      "passable_radius_0_18_m": true,
+      "note": "椅子採模型目前靜態位置；拉椅後須重新計算。"
+    }
+  ],
+  "verification": {
+    "grid_spacing_m": 0.025,
+    "free_grid_cells": 35072,
+    "viewpoint_component_labels": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "all_viewpoints_in_same_connected_component": true,
+    "all_recommended_routes_pass_radius_0_18_m": true,
+    "route_sampling_max_step_m": 0.01,
+    "original_B_collision": "原 B 距書桌椅外框約 0.13 m，半徑 0.18 m 不可站立。",
+    "original_C_collision": "原 C 距窗側盆栽中心約 0.136 m，落在半徑 0.16 m 盆器內；原相機影像可拍攝不代表人在此可站立。"
+  },
+  "notes": [
+    "碰撞外框刻意略保守，不允許穿越桌下或跨過低床、茶几、椅腳。",
+    "18 cm 半徑只定義虛擬導覽的碰撞膠囊，不是人體工學、無障礙或實屋通行驗證。",
+    "本檔只調整導覽站位；原模型、渲染相機和平面圖均未修改。",
+    "椅子、抽屜、冰箱門和衣櫃門目前視為固定狀態，若加入開門動畫需更新動態碰撞。",
+    "使用 collision_skin_m=0.005 時，四站點與推薦路線仍通行；極窄柱旁路線不建議引導使用者進入。"
+  ],
+  "footprint": [
+    [
+      0,
+      0
+    ],
+    [
+      5.9,
+      0
+    ],
+    [
+      5.9,
+      2.55
+    ],
+    [
+      8.349559,
+      2.55
+    ],
+    [
+      8.349559,
+      7.070581
+    ],
+    [
+      3.100285,
+      7.070581
+    ],
+    [
+      3.100285,
+      5.970684
+    ],
+    [
+      2.649404,
+      5.970684
+    ],
+    [
+      2.649404,
+      4.920321
+    ],
+    [
+      0,
+      4.920321
+    ]
+  ],
+  "obstacles": [
+    {
+      "id": "wall_left",
+      "label": "左外牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        -0.16,
+        0,
+        0,
+        4.92
+      ]
+    },
+    {
+      "id": "wall_right",
+      "label": "右外牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        8.349559,
+        0,
+        8.509559,
+        7.070581
+      ]
+    },
+    {
+      "id": "entry_wall_left",
+      "label": "入口左實牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        0,
+        -0.16,
+        4.4,
+        0
+      ]
+    },
+    {
+      "id": "entry_wall_right",
+      "label": "入口右實牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.5,
+        -0.16,
+        8.349559,
+        0
+      ]
+    },
+    {
+      "id": "entry_door_closed",
+      "label": "關閉的玄關門及把手",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        4.41,
+        -0.065,
+        5.49,
+        0.027
+      ]
+    },
+    {
+      "id": "main_facade_closed",
+      "label": "下緣外牆及窗面",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        3.100285,
+        7.070581,
+        8.349559,
+        7.230581
+      ]
+    },
+    {
+      "id": "sill_w9a",
+      "label": "W9a 室內凸出窗台",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        3.25016,
+        6.990581,
+        5.04987,
+        7.230581
+      ]
+    },
+    {
+      "id": "sill_w10",
+      "label": "W10 室內凸出窗台",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.85003,
+        6.990581,
+        7.85041,
+        7.230581
+      ]
+    },
+    {
+      "id": "balcony_partition_closed",
+      "label": "陽台與室內分隔牆窗",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        0,
+        4.92,
+        2.645,
+        5.07
+      ]
+    },
+    {
+      "id": "balcony_door_closed",
+      "label": "陽台門及框，導覽不進入",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        2.65,
+        5.08,
+        2.71,
+        5.975
+      ]
+    },
+    {
+      "id": "balcony_rc_column",
+      "label": "陽台 RC 柱",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        2.2,
+        5.97,
+        3.1,
+        7.07
+      ]
+    },
+    {
+      "id": "bath_left_upper",
+      "label": "浴室左上牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.9,
+        0,
+        6.0,
+        1.48
+      ]
+    },
+    {
+      "id": "bath_left_return",
+      "label": "浴室左下短牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.9,
+        2.4,
+        6.0,
+        2.5
+      ]
+    },
+    {
+      "id": "bath_front",
+      "label": "浴室南側牆",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.9,
+        2.45,
+        8.4,
+        2.55
+      ]
+    },
+    {
+      "id": "bath_door_closed",
+      "label": "浴室門，導覽不進入",
+      "fixed": true,
+      "shape": "box",
+      "box": [
+        5.9225,
+        1.49,
+        5.9775,
+        2.39
+      ]
+    },
+    {
+      "id": "dh_drain_drop",
+      "label": "除濕排水示意立管",
+      "fixed": true,
+      "shape": "circle",
+      "center": [
+        6.55,
+        2.58
+      ],
+      "radius": 0.014
+    },
+    {
+      "id": "sofa",
+      "label": "沙發，依實際模型聯集",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        0.2,
+        1.9,
+        1.15,
+        4.1
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "書桌",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        0.7,
+        0.15,
+        2.3,
+        0.8
+      ]
+    },
+    {
+      "id": "desk_chair",
+      "label": "書桌椅，含椅腳滑橇",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        1.23,
+        0.888,
+        1.67,
+        1.372
+      ]
+    },
+    {
+      "id": "low_storage",
+      "label": "收納矮櫃，含鋼管與把手",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        2.5,
+        0.093,
+        3.7,
+        0.604
+      ]
+    },
+    {
+      "id": "fridge",
+      "label": "冰箱，含把手",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        3.7,
+        0.15,
+        4.35,
+        0.832
+      ]
+    },
+    {
+      "id": "coffee_table",
+      "label": "咖啡桌",
+      "fixed": false,
+      "shape": "circle",
+      "center": [
+        2.1,
+        3.0
+      ],
+      "radius": 0.43
+    },
+    {
+      "id": "dining_table",
+      "label": "圓餐桌",
+      "fixed": false,
+      "shape": "circle",
+      "center": [
+        4.75,
+        3.4
+      ],
+      "radius": 0.5
+    },
+    {
+      "id": "dining_chair_south",
+      "label": "南側餐椅，含椅腳滑橇",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        4.53,
+        3.998,
+        4.97,
+        4.482
+      ]
+    },
+    {
+      "id": "dining_chair_north",
+      "label": "北側餐椅，含旋轉後椅腳滑橇",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        4.53,
+        2.318,
+        4.97,
+        2.802
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "廚具，含向前凸出的把手",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        3.5,
+        5.415,
+        5.5,
+        6.15
+      ]
+    },
+    {
+      "id": "bed_frame",
+      "label": "床架與床墊",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        6.25,
+        4.7,
+        8.3,
+        6.35
+      ]
+    },
+    {
+      "id": "bed_duvet_overhang",
+      "label": "床被外緣，已收齊床腳框線",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        6.25,
+        4.725,
+        7.9,
+        6.325
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "label": "衣櫃，含把手",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        7.692,
+        2.8,
+        8.3,
+        4.1
+      ]
+    },
+    {
+      "id": "bedside_stool",
+      "label": "床側小凳與燈",
+      "fixed": false,
+      "shape": "circle",
+      "center": [
+        7.8,
+        4.38
+      ],
+      "radius": 0.22
+    },
+    {
+      "id": "gathered_curtain",
+      "label": "收攏的睡眠區布簾",
+      "fixed": false,
+      "shape": "box",
+      "box": [
+        8.0475,
+        4.3675,
+        8.1925,
+        4.4725
+      ]
+    },
+    {
+      "id": "living_plant_pot",
+      "label": "客廳盆栽盆器",
+      "fixed": false,
+      "shape": "circle",
+      "center": [
+        0.45,
+        4.42
+      ],
+      "radius": 0.16
+    },
+    {
+      "id": "window_plant_pot",
+      "label": "窗側盆栽盆器",
+      "fixed": false,
+      "shape": "circle",
+      "center": [
+        5.9,
+        6.76
+      ],
+      "radius": 0.16
+    }
+  ],
+  "model_revision": "家具外輪廓微調：沙發220×95、書桌160×65及衣櫃130×60對齊平面，床被收齊床腳。導航點仍有效。"
+}

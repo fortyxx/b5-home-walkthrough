@@ -1,0 +1,127 @@
+{
+  "metres": true,
+  "footprint": [
+    [
+      0,
+      0
+    ],
+    [
+      8.349559,
+      0
+    ],
+    [
+      8.349559,
+      7.070581
+    ],
+    [
+      3.100285,
+      7.070581
+    ],
+    [
+      3.100285,
+      5.970684
+    ],
+    [
+      2.649404,
+      5.970684
+    ],
+    [
+      2.649404,
+      4.920321
+    ],
+    [
+      0,
+      4.920321
+    ]
+  ],
+  "net_floor_m2": 51.9228,
+  "floor_to_slab_assumption_m": 3.3,
+  "beam_bottom_legend_m": 2.55,
+  "cameras": {
+    "A_entry_to_living": {
+      "position": [
+        4.9,
+        0.78,
+        1.55
+      ],
+      "target": [
+        2.82,
+        4.0,
+        1.15
+      ],
+      "lens": 24,
+      "label": "入口看客廳與陽台"
+    },
+    "B_living_to_kitchen": {
+      "position": [
+        1.1,
+        1.35,
+        1.55
+      ],
+      "target": [
+        4.8,
+        5.2,
+        1.2
+      ],
+      "lens": 27,
+      "label": "客廳看餐廚與窗面"
+    },
+    "C_window_to_entry": {
+      "position": [
+        5.82,
+        6.65,
+        1.55
+      ],
+      "target": [
+        3.55,
+        1.2,
+        1.28
+      ],
+      "lens": 24,
+      "label": "窗側回看入口與客廳"
+    },
+    "D_sleeping_corner": {
+      "position": [
+        5.6,
+        3.3,
+        1.55
+      ],
+      "target": [
+        7.1,
+        5.6,
+        1.18
+      ],
+      "lens": 24,
+      "label": "低床與睡眠角落"
+    }
+  },
+  "window_sill_main_m": 0.6,
+  "window_height_main_m": 1.925,
+  "furniture": {
+    "sofa": [
+      0.95,
+      2.2
+    ],
+    "dining_diameter": 1.0,
+    "desk": [
+      1.6,
+      0.65
+    ],
+    "bed_mattress": [
+      2.0,
+      1.6
+    ],
+    "kitchen": [
+      2.0,
+      0.65
+    ]
+  },
+  "mep_reference": "114.09.22 signed MEP PDF",
+  "assumptions": [
+    "Interior beam bands are inferred from MEP drawings; a conservative 2.55m underside is temporarily modelled from the section legend, not verified beam-by-beam.",
+    "Furniture and service-counter layout is proposed, not an existing plan.",
+    "Kitchen drain and exhaust require technical coordination.",
+    "Sunlight is illustrative; geographic orientation unknown.",
+    "Window positions derived from drawing scale; as-built verification required."
+  ]
+}

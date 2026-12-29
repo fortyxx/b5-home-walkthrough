@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#23392e">
+<title>B5｜家裡走走</title>
+<meta name="description" content="大廣豊仁 B5 室內第一人稱尺度預覽，可自行移動家具、匯出配置，並切換早晨、正午與夜晚光線。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <div id="viewport" aria-label="可走動的室內三維空間"></div>
+  <header class="topbar">
+    <div class="brand"><strong>家裡走走<span>B5</span></strong><small>約 15.7 坪 · 尺度預覽</small></div>
+    <div class="light-switch" role="group" aria-label="選擇光線情境">
+      <button type="button" data-light="morning" aria-pressed="true"><b>早晨</b><span>08:00</span></button>
+      <button type="button" data-light="noon" aria-pressed="false"><b>正午</b><span>12:00</span></button>
+      <button type="button" data-light="night" aria-pressed="false"><b>夜晚</b><span>19:00</span></button>
+    </div>
+    <div class="top-actions"><button id="editButton" class="round-button" type="button" aria-pressed="false">平面配置</button><button id="menuButton" class="round-button" type="button" aria-expanded="false" aria-controls="menu">說明</button></div>
+  </header>
+  <div class="scene-label"><span id="lightLabel">早晨・斜向柔光</span><small>情境光線，尚未校正實際朝向</small></div>
+  <aside id="mapCard" class="map-card">
+    <button id="mapToggle" type="button" aria-expanded="true">平面定位 <span>點空地可移動</span></button>
+    <svg id="minimap" viewBox="-0.2 -0.2 8.8 7.5" role="img" aria-label="平面圖與目前位置"></svg>
+  </aside>
+  <div id="menu" class="menu" hidden>
+    <h2>走進同一個空間</h2>
+    <p>電腦：W A S D 或方向鍵移動，拖曳畫面轉頭。手機：左下搖桿移動，拖曳空白畫面環視。切到「平面配置」可拖曳與旋轉家具，再按「3D走動預覽」以第一人稱檢查動線。</p>
+    <label class="range-label" for="eyeHeight">視線高度 <output id="eyeValue">160 cm</output></label>
+    <input id="eyeHeight" type="range" min="140" max="185" step="5" value="160">
+    <label class="range-label" for="viewAngle">視角廣度 <output id="angleValue">65°</output></label>
+    <input id="viewAngle" type="range" min="50" max="85" step="5" value="65">
+    <div class="menu-actions"><button type="button" id="galleryButton">查看材質示意</button><button type="button" id="fullscreenButton">全螢幕</button></div>
+    <details><summary>尺寸與模擬依據</summary><p>建築：114.07.21 客變圖。機電：114.09.22 簽證版。室內淨地坪約 51.9 m²，含衛浴，不含陽台、牆柱、管道間及公設。這是配置推估，非權狀面積。</p><p>板下高度暫採 3.30 m；梁底暫採 2.55 m。梁位、梁深、外露設備及配管仍待現場與機電設計確認。浴室、陽台目前僅保留外形，不開放進入。</p><p>家具以實際公尺建立。即時模型材質較簡化；生成材質圖僅用於外觀討論。早、中、晚是氛圍情境，非特定日期的實址日照模擬。</p></details>
+  </div>
+  <div class="reticle" aria-hidden="true"></div>
+  <svg id="selectionOverlay" aria-hidden="true"></svg>
+  <section id="editorPanel" class="editor-panel" hidden aria-label="家具配置工具">
+    <h2>安排你的家具</h2><p class="editor-help">在俯視圖中選取、拖曳家具，再按「3D走動預覽」走進調整後的空間。</p>
+    <label for="furnitureSelect">選擇家具</label><select id="furnitureSelect" aria-label="選擇家具"></select>
+    <div class="furniture-meta"><strong id="selectedName">沙發</strong><span id="selectedSize"></span></div>
+    <div class="rotate-row"><button id="rotateLeft" type="button">左轉90°</button><label for="furnitureAngle">角度<input id="furnitureAngle" type="number" min="0" max="359" step="15" value="0" inputmode="numeric"></label><button id="rotateRight" type="button">右轉90°</button></div>
+    <div class="nudge-label">微調位置 · 每次10 cm</div><div class="nudge-buttons"><button type="button" data-nudge="0,-0.1">向上</button><button type="button" data-nudge="-0.1,0">向左</button><button type="button" data-nudge="0.1,0">向右</button><button type="button" data-nudge="0,0.1">向下</button></div>
+    <p id="placementStatus" class="placement-status" role="status">可拖曳調整；紅框表示會碰到牆或其他家具。</p>
+    <div class="editor-actions"><button id="undoFurniture" type="button" disabled>復原上一步</button><button id="resetFurniture" type="button">初始配置</button><button id="exportFurniture" type="button">匯出配置</button><button id="importFurniture" type="button">匯入配置</button></div>
+    <input id="layoutFile" type="file" accept="application/json,.json" hidden>
+    <small>自動保存在此瀏覽器。牆柱、廚具與機電為固定基準；未檢查櫃門開啟及設備維修空間。</small>
+  </section>
+  <div class="bottom-ui">
+    <div id="joystick" aria-label="觸控移動搖桿"><span id="stick"></span><small>移動</small></div>
+    <nav class="viewpoints" aria-label="前往觀景位置">
+      <button type="button" data-view="A">入口</button><button type="button" data-view="B">客廳</button><button type="button" data-view="C">窗側</button><button type="button" data-view="D">睡眠區</button>
+    </nav>
+    <div class="look-hint"><span>拖曳環視</span><small>按住 W 向前走</small></div>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="loading" class="loading"><span class="loading-mark"></span><h1>正在打開你的家</h1><p>載入尺度模型與光線</p></div>
+  <div id="error" class="error" role="alert" hidden><h2>目前無法開啟 3D 預覽</h2><p id="errorDetail"></p><button type="button" onclick="location.reload()">重新載入</button></div>
+</main>
+<dialog id="gallery"><div class="gallery-head"><h2>材質與風格示意</h2><button type="button" id="closeGallery">關閉</button></div><p>初始配置的外觀提案，不會隨家具移動更新；尺寸與目前擺位以走動模型為準。</p><div class="gallery-grid"><figure><img src="assets/view-a.png" alt="入口看客廳與陽台的材質示意" loading="lazy"><figcaption>入口看客廳與陽台</figcaption></figure><figure><img src="assets/view-b.png" alt="客廳看餐廚與窗面的材質示意" loading="lazy"><figcaption>客廳看餐廚與窗面</figcaption></figure><figure><img src="assets/view-c.png" alt="窗側回看入口與客廳的材質示意" loading="lazy"><figcaption>窗側回看入口與客廳</figcaption></figure><figure><img src="assets/view-d.png" alt="低床與睡眠區的材質示意" loading="lazy"><figcaption>低床與睡眠區</figcaption></figure></div></dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
