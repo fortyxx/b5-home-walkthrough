@@ -1,5 +1,7 @@
 # B5｜家裡走走
 
+**[開啟線上預覽](https://fortyxx.github.io/b5-home-walkthrough/)** · 手機與電腦皆可使用。
+
 大廣豊仁 5F–B5 的住宅尺度導覽，可第一人稱走動、切換光線情境，並自行調整家具配置。
 
 ## 導覽操作
@@ -42,7 +44,9 @@
 3. 使用 GitHub Pages 發布 `dist/` 的內容；若以 GitHub Actions 部署，將 `dist/` 設為 Pages artifact 目錄。
 4. 部署完成後，檢查實際 Pages 網址上的模型、圖片、家具編輯及「3D走動預覽」是否可正常使用。
 
-發布網址待 GitHub Pages 部署完成並驗證後補上。
+已發布並驗證：[https://fortyxx.github.io/b5-home-walkthrough/](https://fortyxx.github.io/b5-home-walkthrough/)。
+
+此專案以手動 GitHub Actions 發布；更新 `dist/` 後，在 Actions 執行「Publish B5 home walkthrough」即可重新部署。
 
 ## 模型更新
 
